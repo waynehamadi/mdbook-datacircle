@@ -35,7 +35,7 @@ jobs:
       - run: cargo build --locked
       - name: mdBook ${{ matrix.mdbook }}
         run: |
-          curl -sSfL -o mdbook.tar.gz https://github.com/rust-lang/mdBook/releases/download/${{ matrix.mdbook }}/mdbook-${{ matrix.mdbook }}-x86_64-unknown-linux-gnu.tar.gz
+          curl -sSfL --retry 5 --retry-all-errors -o mdbook.tar.gz https://github.com/rust-lang/mdBook/releases/download/${{ matrix.mdbook }}/mdbook-${{ matrix.mdbook }}-x86_64-unknown-linux-gnu.tar.gz
           echo "${{ matrix.sha256 }}  mdbook.tar.gz" | sha256sum -c
           mkdir mdbook-bin && tar -xzf mdbook.tar.gz -C mdbook-bin
       - name: Build and serve tests/book on the live API
