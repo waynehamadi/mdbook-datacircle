@@ -1,0 +1,5 @@
+[book]
+title = "Broken"
+
+[preprocessor.datacircle]
+on-error = "warn"
